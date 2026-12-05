@@ -16,14 +16,14 @@ const fadeInUp = {
 // Relevant-features chips → product category page anchors (proppo-site-spec.md Sections 5-10)
 const FEATURE_LINKS = {
   'Channel Manager': '/product/inventory-distribution#channel-manager',
-  'Virtual Inventory': '/product/inventory-distribution#virtual-inventory',
+  'Virtual Inventory': '/product/virtual-inventory',
   'Direct Booking Engine': '/product/revenue-booking#direct-booking-engine',
   'Rate Plans & Pricing': '/product/revenue-booking#rate-plans',
   'Multi-Property & Command Center': '/product/business-admin#multi-property',
   'Finance & GST': '/product/business-admin#finance-gst',
   'User Management & Roles': '/product/business-admin#user-management',
   'Restaurant': '/product/operations#restaurant',
-  'Communication (WhatsApp)': '/product/guest-experience#communication',
+  'Communication (WhatsApp)': '/product/whatsapp-automation',
   'Web Check-in': '/product/guest-experience#web-check-in',
 }
 

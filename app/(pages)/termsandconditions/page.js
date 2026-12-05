@@ -1,14 +1,8 @@
-'use client'
-import { useEffect } from "react"
 import Footer from "../../../components/Footer"
 import Link from "next/link"
 import { GoBackButton } from "@/components/Button"
 
 export default function TermsOfService() {
-  useEffect(() => {
-    document.title = 'Terms of Service'
-  }, [])
-
   return (
     <div className="bg-[#6840ff]/5 text-gray-800 relative dark:bg-black/90 dark:text-white">
       <div

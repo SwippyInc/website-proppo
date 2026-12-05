@@ -37,6 +37,7 @@ const SECTIONS = [
       'Combined room configurations',
       'Linked inventory with automatic overbooking prevention across every configuration',
     ],
+    cta: { href: '/product/virtual-inventory', label: 'Try the virtual inventory simulator' },
     visual: 'villa',
     flip: true,
     alt: true,

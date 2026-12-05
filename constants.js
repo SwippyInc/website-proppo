@@ -35,7 +35,7 @@ export const IMAGES = {
 }
 
 // v2 nav/IA data (proppo-site-spec.md Section 2) — shared by NavBar mega-menu and the /product overview page
-import { CalendarDays, Layers, TrendingUp, ConciergeBell, ChefHat, Briefcase, Building2, Home, TreePalm, Newspaper, Award, LifeBuoy } from 'lucide-react'
+import { CalendarDays, Layers, TrendingUp, ConciergeBell, ChefHat, Briefcase, Building2, Home, TreePalm, Newspaper, Award, LifeBuoy, LayoutGrid, MessageCircle, BookOpen } from 'lucide-react'
 
 export const PRODUCT_CATEGORIES = [
     { name: 'Property Management', desc: 'Reservations, front office, availability', href: '/product/property-management', icon: CalendarDays },
@@ -44,6 +44,13 @@ export const PRODUCT_CATEGORIES = [
     { name: 'Guest Experience', desc: 'Web check-in, guidebook, communication', href: '/product/guest-experience', icon: ConciergeBell },
     { name: 'Operations', desc: 'Restaurant, housekeeping, vendors & procurement', href: '/product/operations', icon: ChefHat },
     { name: 'Business & Admin', desc: 'Finance, reports, roles, multi-property', href: '/product/business-admin', icon: Briefcase },
+]
+
+// Interactive deep-dive pages (design handoff in ../website) — featured in the Product menu and footer
+export const FEATURED_PRODUCTS = [
+    { name: 'Virtual Inventory', desc: 'Sell a villa whole and room by room. Try the simulator', href: '/product/virtual-inventory', icon: LayoutGrid },
+    { name: 'WhatsApp Automation', desc: 'Every guest message, sent for you. Try the live demo', href: '/product/whatsapp-automation', icon: MessageCircle },
+    { name: 'Digital Guidebook', desc: 'Answer guest questions before they ask', href: '/product/guidebook', icon: BookOpen },
 ]
 
 export const SOLUTIONS = [

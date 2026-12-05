@@ -9,6 +9,7 @@ import { AlertsPhoneScene } from "./ProductScenes"
 import Marquee from "./Marquee"
 import { useBookCallForm } from "@/hooks/useForm"
 import { SOLUTIONS, OTAS } from "@/constants"
+import { BASE_RATE } from "@/lib/pricing"
 
 const OTA_NAMES = OTAS.map((ota) => ota.name)
 
@@ -259,7 +260,7 @@ const MODULES = [
   { icon: CalendarDays, name: 'PMS Dashboard', text: 'Bookings, check-ins, and room status, live, in one calendar.', aside: 'your entire property at a glance', href: '/product/property-management' },
   { icon: RefreshCw, name: 'Channel Manager', text: 'Rates, availability, and bookings synced across every OTA.', aside: '(no more copy-paste marathons)', href: '/product/inventory-distribution#channel-manager' },
   { icon: Globe, name: 'Direct Booking Engine', text: 'Guests book on your own site, zero commission.', aside: 'more bookings, more control', href: '/product/revenue-booking#direct-booking-engine' },
-  { icon: LayoutGrid, name: 'Virtual Inventory', text: 'Sell the whole villa or room by room, from one inventory.', aside: 'never sell it twice', href: '/product/inventory-distribution#virtual-inventory' },
+  { icon: LayoutGrid, name: 'Virtual Inventory', text: 'Sell the whole villa or room by room, from one inventory.', aside: 'never sell it twice', href: '/product/virtual-inventory' },
   { icon: ChefHat, name: 'QR Menu & Kitchen', text: 'Guests scan and order; the kitchen gets the KOT instantly.', aside: '(no more "two chai to 204" calls)', href: '/product/operations#restaurant' },
   { icon: BedDouble, name: 'Housekeeping', text: 'A live status board for every room, updated as it happens.', aside: 'no walkie-talkie chaos', href: '/product/operations#housekeeping' },
   { icon: ConciergeBell, name: 'Web Check-in', text: 'Guests check in before they even arrive.', aside: '(goodbye queues)', href: '/product/guest-experience#web-check-in' },
@@ -322,7 +323,7 @@ const WHY_PROPPO = [
   { name: 'All-in-one', text: 'Stop juggling 6 logins and 9 spreadsheets.' },
   { name: 'OTA Zen', text: 'Sync your rates everywhere at once. (Namaste.)' },
   { name: 'More bookings, less commission', text: 'Keep your profits, no middlemen, no drama.' },
-  { name: 'Affordable', text: '₹150/room/month.' },
+  { name: 'Affordable', text: `From ₹${BASE_RATE}/room/month. Pay only for the modules you use.` },
   { name: 'Real-time alerts', text: 'New bookings, check-ins, kitchen orders, the moment they happen.' },
   { name: 'Role-based access', text: '10 staff roles. Everyone sees only what they need.' },
   { name: 'Multi-property ready', text: 'Run one property or twenty, from a single account.' },

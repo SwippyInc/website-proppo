@@ -29,8 +29,6 @@ function ThankYouContent() {
   useEffect(() => {
     if (!Data.is_submitted || !type || (type !== "SIGNUP" && type !== "DEMO_REQUEST")) {
       router.replace("/");
-    } else {
-      document.title = "Thank You | Proppo";
     }
   }, [type, router]);
 
