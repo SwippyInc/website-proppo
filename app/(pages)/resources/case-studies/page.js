@@ -1,5 +1,7 @@
 'use client'
+import Link from 'next/link'
 import { motion } from 'framer-motion'
+import { ArrowRight } from 'lucide-react'
 import NavBar from '@/components/NavBar'
 import Footer from '@/components/Footer'
 import PageHero from '@/components/PageHero'
@@ -12,7 +14,24 @@ const fadeInUp = {
 }
 
 // Case Studies per proppo-site-spec.md Section 13 (tone: neutral) —
-// one featured story (Cedar Cottages) plus reserved slots pending confirmed customers
+// featured Cedar Cottages quote, then the two property setups also told on /product/virtual-inventory
+const STORIES = [
+  {
+    name: 'Cedar Cottages',
+    place: 'Mashobra, Shimla',
+    body: 'Two villas and a two bedroom cottage in the cedar forest. Before Proppo it ran on paper. Now one calendar sells single rooms to couples, a full villa to families, both villas to big groups and the whole place for company retreats.',
+    stats: [['8', 'rooms and units'], ['4', 'combos'], ['12', 'ways to sell']],
+    link: { href: '/product/virtual-inventory#try-it', label: 'Try the Cedar Cottages setup' },
+  },
+  {
+    name: 'Chaliha Hospitality',
+    place: 'Guwahati, Assam',
+    body: 'Debajit Chaliha runs a six bedroom and a three bedroom home on Airbnb. He chose Proppo for virtual inventory, to sell the full homes and smaller room combinations without juggling calendars. Whichever one a guest books, the rest of his calendar takes care of itself.',
+    stats: [['9', 'real rooms'], ['6', 'combos'], ['15', 'ways to sell']],
+    link: { href: '/product/virtual-inventory', label: 'How virtual inventory works' },
+  },
+]
+
 export default function CaseStudies() {
   return (
     <>
@@ -22,7 +41,7 @@ export default function CaseStudies() {
         title="Real properties, running on Proppo"
       />
 
-      <section className="py-12 md:py-24 bg-surface-bg">
+      <section className="pb-12 md:pb-24 bg-surface-bg">
         <div className="w_80_90 max-w-5xl">
           <motion.div
             className="bg-surface-card border border-line rounded-3xl p-6 md:p-10 grid md:grid-cols-2 gap-8 items-center"
@@ -48,18 +67,31 @@ export default function CaseStudies() {
             className="grid md:grid-cols-2 gap-6 mt-6"
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, amount: 0.3 }}
+            viewport={{ once: true, amount: 0.2 }}
           >
-            {[0, 1].map((slot) => (
-              <motion.div
-                key={slot}
-                className="border border-dashed border-line-strong rounded-2xl p-8 text-center text-ink-muted text-sm flex flex-col items-center justify-center gap-3"
+            {STORIES.map((story, i) => (
+              <motion.article
+                key={story.name}
+                className="flex flex-col rounded-2xl border border-line bg-surface-card p-6 md:p-8"
                 variants={fadeInUp}
-                transition={{ delay: slot * 0.05 }}
+                transition={{ delay: i * 0.05 }}
               >
-                <span className="text-[10px] font-semibold uppercase tracking-wide text-ink-inverse bg-surface-overlay-dark/70 rounded-pill px-2 py-0.5">Coming soon</span>
-                <p>Another property story is on the way.</p>
-              </motion.div>
+                <p className="text-xs uppercase tracking-widest text-ink-muted">{story.place}</p>
+                <h2 className="mt-2 font-display text-2xl text-ink md:text-3xl">{story.name}</h2>
+                <p className="mt-4 text-sm leading-relaxed text-ink-secondary md:text-base">{story.body}</p>
+                <dl className="mt-auto grid grid-cols-3 gap-3 pt-6">
+                  {story.stats.map(([value, label]) => (
+                    <div key={label} className="rounded-xl bg-surface-bg p-3 text-center">
+                      <dt className="sr-only">{label}</dt>
+                      <dd className="font-display text-3xl text-brand-primary">{value}</dd>
+                      <dd className="text-xs text-ink-secondary">{label}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <Link href={story.link.href} className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-brand-primary">
+                  {story.link.label} <ArrowRight size={14} />
+                </Link>
+              </motion.article>
             ))}
           </motion.div>
         </div>

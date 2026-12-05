@@ -60,7 +60,7 @@ export const SOLUTIONS = [
 ]
 
 export const RESOURCES = [
-    { name: 'Blog', desc: 'Guides and notes on running a property', icon: Newspaper },
+    { name: 'Blog', desc: 'Guides and notes on running a property', href: '/resources/blog', icon: Newspaper },
     { name: 'Case Studies', desc: 'Real properties, real outcomes', href: '/resources/case-studies', icon: Award },
     { name: 'Help Center', desc: 'Getting started guides and FAQs', icon: LifeBuoy },
 ]

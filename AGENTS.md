@@ -97,6 +97,7 @@ lib/site.js            Brand/contact/address/socials (small; safe to import from
 lib/seo.js             pageMetadata(path) → Next.js metadata (canonical, OG, Twitter)
 lib/pricing.js         All prices (calculator, rate card, JSON-LD offer, llms.txt)
 lib/faq.js             FAQ copy (home, pricing, virtual inventory)
+lib/blog.js            Blog posts as structured blocks → /resources/blog, sitemap, llms-full.txt
 lib/llms.js            Builds /llms.txt and /llms-full.txt
 providers/ThemeProvider.jsx   next-themes wrapper (currently unused)
 constants.js           Single source of truth for site IA: IMAGES (imported static

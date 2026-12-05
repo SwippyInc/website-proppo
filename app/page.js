@@ -4,7 +4,7 @@ import LiveExamples from '@/components/LiveExamples'
 import NavBar from '@/components/NavBar'
 import FaqSection from '@/components/FaqSection'
 import { PageJsonLd } from '@/components/JsonLd'
-import { FinalCTABand, FourPillars, ProblemFraming, SocialProof, SolutionsTeaser, TrustBar, WhatDoesProppoDo, WhyChooseProppo } from '@/components/Sections'
+import { AgentsTeaser, FinalCTABand, FourPillars, ProblemFraming, SocialProof, SolutionsTeaser, TrustBar, WhatDoesProppoDo, WhyChooseProppo } from '@/components/Sections'
 import { pageMetadata } from '@/lib/seo'
 import { HOME_FAQ } from '@/lib/faq'
 
@@ -25,6 +25,7 @@ export default function Home() {
         <WhatDoesProppoDo />
         <SolutionsTeaser />
         <LiveExamples />
+        <AgentsTeaser />
         <WhyChooseProppo />
         <SocialProof />
         <FaqSection title={<>Questions owners <span className="italic text-brand-primary">ask us</span></>} items={HOME_FAQ} />

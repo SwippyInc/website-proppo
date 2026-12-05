@@ -62,9 +62,8 @@ export default function Footer() {
             <ul className={listClass}>
               <li><Link href="/pricing" className={linkClass}>Pricing</Link></li>
               <li><Link href="/resources" className={linkClass}>Resources</Link></li>
+              <li><Link href="/resources/blog" className={linkClass}>Blog</Link></li>
               <li><Link href="/resources/case-studies" className={linkClass}>Case Studies</Link></li>
-              {/* plain <a>: text files, not app routes */}
-              <li><a href="/llms.txt" className={linkClass} title="A plain-text summary of Proppo for AI assistants">llms.txt (for AI agents)</a></li>
             </ul>
           </div>
           <div>

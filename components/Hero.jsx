@@ -3,7 +3,8 @@ import Button from './Button'
 import { useBookCallForm } from '@/hooks/useForm'
 import AnimatedCalendar from './AnimatedCalendar'
 import BrowserFrame from './BrowserFrame'
-import { RefreshCw } from 'lucide-react'
+import { Check, RefreshCw } from 'lucide-react'
+import { BASE_RATE } from '@/lib/pricing'
 
 // Above the fold: entrance animations are CSS-only (.hero-in / .hero-in-delay in globals.css)
 // so the headline paints from the static HTML before hydration (framer-motion's initial
@@ -40,6 +41,15 @@ export default function Hero() {
             <Button styles="btn_v2_pri text-base px-7 py-3 w-full sm:w-auto" onClick={renderCBForm}>Book a demo</Button>
             <Button styles="btn_v2_sec text-base px-7 py-3 w-full sm:w-auto" onClick={scrollToPillars}>Explore the product</Button>
           </div>
+          {/* quick facts: price, time to go live, platforms (same facts as /pricing and the FAQ) */}
+          <ul className="flex flex-wrap items-center justify-center md:justify-start gap-x-5 gap-y-2 text-sm text-ink-secondary">
+            {[`From ₹${BASE_RATE}/room/month`, 'Live within a week', 'Web, iOS & Android'].map((fact) => (
+              <li key={fact} className="flex items-center gap-1.5">
+                <Check size={15} className="text-semantic-success" aria-hidden="true" />
+                {fact}
+              </li>
+            ))}
+          </ul>
         </div>
 
         {/* product visual: placeholder framed as a live app window */}

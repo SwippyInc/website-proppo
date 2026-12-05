@@ -7,6 +7,7 @@ import Button from "./Button"
 import { SOLUTION_SCENES, CaseStudyScene } from "./SolutionScenes"
 import { AlertsPhoneScene } from "./ProductScenes"
 import Marquee from "./Marquee"
+import AgentChatMock from "./AgentChatMock"
 import { useBookCallForm } from "@/hooks/useForm"
 import { SOLUTIONS, OTAS } from "@/constants"
 import { BASE_RATE } from "@/lib/pricing"
@@ -25,10 +26,10 @@ const scaleIn = {
 }
 
 const PILLARS = [
-  { icon: Radio, hook: 'Never double-book a room again', module: 'Channel Manager', body: 'Real-time inventory and rate sync across every OTA you sell on.' },
-  { icon: Globe, hook: 'Get more bookings without paying commission', module: 'Direct Booking Engine', body: 'A fast, branded booking flow on your own site.' },
-  { icon: LayoutGrid, hook: 'Sell a villa whole, or room by room', module: 'Virtual Inventory', body: 'List both ways from one inventory, with zero risk of overlap.' },
-  { icon: MessageCircle, hook: 'Let guests message you on WhatsApp, automatically', module: 'Communication', body: 'Confirmations, check-in links, and updates sent without anyone typing them.' },
+  { icon: Radio, hook: 'Never double-book a room again', module: 'Channel Manager', body: 'Real-time inventory and rate sync across every OTA you sell on.', href: '/product/inventory-distribution#channel-manager' },
+  { icon: Globe, hook: 'Get more bookings without paying commission', module: 'Direct Booking Engine', body: 'A fast, branded booking flow on your own site.', href: '/product/revenue-booking#direct-booking-engine' },
+  { icon: LayoutGrid, hook: 'Sell a villa whole, or room by room', module: 'Virtual Inventory', body: 'List both ways from one inventory, with zero risk of overlap.', href: '/product/virtual-inventory' },
+  { icon: MessageCircle, hook: 'Let guests message you on WhatsApp, automatically', module: 'Communication', body: 'Confirmations, check-in links, and updates sent without anyone typing them.', href: '/product/whatsapp-automation' },
 ]
 
 // Decorative stand-ins for the "system sprawl" the copy calls out
@@ -126,7 +127,7 @@ export function FourPillars() {
             return (
               <motion.div
                 key={pillar.module}
-                className="group bg-surface-card border border-line rounded-2xl p-6 flex flex-col gap-4 transition-all duration-300 hover:border-brand-primary/40 hover:-translate-y-1 hover:shadow-lg"
+                className="group relative bg-surface-card border border-line rounded-2xl p-6 flex flex-col gap-4 transition-all duration-300 hover:border-brand-primary/40 hover:-translate-y-1 hover:shadow-lg"
                 variants={fadeInUp}
                 transition={{ delay: i * 0.05 }}
               >
@@ -137,10 +138,16 @@ export function FourPillars() {
                   <span className="font-display text-2xl font-medium text-line-strong group-hover:text-brand-accent transition-colors">0{i + 1}</span>
                 </div>
                 <div>
-                  <p className="font-semibold text-ink leading-snug mb-1">{pillar.hook}</p>
+                  <h3 className="font-semibold text-ink leading-snug mb-1">
+                    {/* stretched link: the whole card is clickable */}
+                    <Link href={pillar.href} className="after:absolute after:inset-0 after:rounded-2xl">{pillar.hook}</Link>
+                  </h3>
                   <p className="text-[11px] font-semibold uppercase tracking-widest text-brand-accent">{pillar.module}</p>
                 </div>
                 <p className="text-sm text-ink-secondary leading-relaxed">{pillar.body}</p>
+                <p className="mt-auto inline-flex items-center gap-1 text-sm font-medium text-brand-primary">
+                  Learn more <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" />
+                </p>
               </motion.div>
             )
           })}
@@ -223,6 +230,9 @@ export function SocialProof() {
               &ldquo;Proppo brought every OTA and our direct bookings into one calendar, no more double-checking three tabs before we confirm a room.&rdquo;
             </p>
             <p className="text-sm mt-5 font-medium opacity-70">Cedar Cottages, Mashobra</p>
+            <Link href="/resources/case-studies" className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-brand-accent-light hover:underline underline-offset-4">
+              Read the customer stories <ArrowRight size={14} />
+            </Link>
           </div>
         </motion.div>
       </div>
@@ -248,7 +258,18 @@ export function FinalCTABand() {
       >
         <h2 className="font-display text-3xl md:text-[40px] md:leading-[1.15] font-medium">See it running on your own property</h2>
         <p className="text-base md:text-lg opacity-80">Most properties are fully onboarded within a week, OTA connections included.</p>
+        <ol className="grid w-full gap-3 text-left text-sm sm:grid-cols-3 my-2">
+          {['Book a demo on your own rooms and rates', 'We set up Proppo and connect your OTAs', 'Run your property from one login'].map((step, i) => (
+            <li key={step} className="flex items-start gap-3 rounded-xl border border-white/20 bg-white/[0.06] p-3.5">
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white text-xs font-semibold text-brand-primary">{i + 1}</span>
+              <span className="leading-snug opacity-90">{step}</span>
+            </li>
+          ))}
+        </ol>
         <Button styles="btn_v2_accent text-base px-8 py-3 mt-2" onClick={renderCBForm}>Book a demo</Button>
+        <p className="text-sm opacity-75">
+          Prefer to talk? Call <a href="tel:+919418855294" className="font-medium underline underline-offset-4">+91 94188 55294</a>
+        </p>
       </motion.div>
     </section>
   )
@@ -372,6 +393,53 @@ export function WhyChooseProppo() {
               </div>
             </motion.div>
           ))}
+        </motion.div>
+      </div>
+    </section>
+  )
+}
+
+// AI agents: Proppo works with the owner's own AI assistant (native agent support;
+// connecting Claude directly is coming soon). Full story in the blog post.
+export function AgentsTeaser() {
+  return (
+    <section className="py-12 md:py-24 bg-surface-bg" id="ai-agents">
+      <div className="w_80_90 grid grid-cols-1 md:grid-cols-[1fr_1fr] gap-10 md:gap-16 items-center">
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.3 }}
+          variants={fadeInUp}
+        >
+          <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-brand-accent mb-4">
+            AI agents
+            <span className="rounded-pill bg-brand-primary/10 px-2 py-0.5 text-[10px] tracking-wide text-brand-primary">Claude · coming soon</span>
+          </p>
+          <h2 className="font-display text-3xl md:text-[40px] md:leading-[1.15] font-medium text-ink mb-4">
+            Run your property from <span className="italic text-brand-primary">your AI assistant</span>
+          </h2>
+          <p className="text-base md:text-lg text-ink-secondary mb-6">
+            Proppo has native support for AI agents. Ask about tonight&apos;s arrivals, free rooms or last month&apos;s revenue in plain words, and get answers from your own bookings, not guesses from the internet. Soon you&apos;ll be able to connect Claude to your Proppo account directly.
+          </p>
+          <ul className="flex flex-col gap-2.5 mb-8 text-sm text-ink-secondary">
+            {['Answers come from one system: every OTA, direct booking, payment and guest', 'Designed around the same roles and access your team already has', 'You decide what the assistant can see and do'].map((item) => (
+              <li key={item} className="flex items-start gap-2.5">
+                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-primary" />
+                {item}
+              </li>
+            ))}
+          </ul>
+          <Link href="/resources/blog/run-your-property-from-your-ai-assistant" className="btn btn_v2_sec inline-flex items-center gap-2 px-6 py-3 text-sm">
+            How it works <ArrowRight size={14} />
+          </Link>
+        </motion.div>
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.3 }}
+          variants={scaleIn}
+        >
+          <AgentChatMock />
         </motion.div>
       </div>
     </section>

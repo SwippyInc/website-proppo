@@ -86,6 +86,7 @@ export function SiteJsonLd() {
           'Finance, GST reports and payments',
           'Multi-property Command Center',
           'iOS and Android apps',
+          'Native AI agent support (connect Claude: coming soon)',
         ],
         offers: {
           '@type': 'Offer',

@@ -11,6 +11,7 @@ assistants and agents (ChatGPT, Claude, Gemini, Perplexity, Copilot and coding a
    - `lib/site.js`: brand, contact, address, socials
    - `lib/pricing.js`: every price (also drives the interactive calculator)
    - `lib/faq.js`: FAQ copy (visible FAQ blocks + FAQPage JSON-LD + llms-full.txt)
+   - `lib/blog.js`: blog posts (pages, BlogPosting JSON-LD, sitemap, full text in llms-full.txt)
    - `constants.js`: product categories, solutions, OTAs
 2. **Everything important is in the static HTML.** All pages are prerendered. Agents that don't run
    JavaScript still get the full copy: FAQ answers use native `<details>`, the guidebook's inactive
@@ -30,7 +31,7 @@ assistants and agents (ChatGPT, Claude, Gemini, Perplexity, Copilot and coding a
 | `/opengraph-image` | `app/opengraph-image.js` | 1200×630 social / chat-preview card, rendered at build time. |
 | `/manifest.webmanifest` | `app/manifest.js` | Name, colours, icon. |
 
-The footer links to `/llms.txt` so agents that only follow links find it too.
+Agents find `/llms.txt` at its standard location and via the comment in `/robots.txt`; it is deliberately not linked in the visible UI.
 
 ## Per-page metadata and structured data
 
