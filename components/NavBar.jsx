@@ -5,7 +5,7 @@ import Image from 'next/image'
 import Button from './Button'
 import { useState } from 'react'
 import { useBookCallForm, useSignUpForm } from '@/hooks/useForm'
-import { PRODUCT_CATEGORIES, SOLUTIONS, RESOURCES } from '@/constants'
+import { PRODUCT_CATEGORIES, FEATURED_PRODUCTS, SOLUTIONS, RESOURCES } from '@/constants'
 import { ChevronDown, Menu, X } from 'lucide-react'
 import {
   DropdownMenu,
@@ -14,12 +14,12 @@ import {
 } from './ui/dropdown-menu'
 
 const NAV_SECTIONS = [
-  { label: 'Product', items: PRODUCT_CATEGORIES },
+  { label: 'Product', items: [...PRODUCT_CATEGORIES, ...FEATURED_PRODUCTS] },
   { label: 'Solutions', items: SOLUTIONS },
   { label: 'Resources', items: RESOURCES },
 ]
 
-function MegaMenu({ label, items }) {
+function MegaMenu({ label, items, featured = [] }) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger className="group flex items-center gap-1 text-sm font-medium text-ink-secondary hover:text-ink transition-colors outline-none data-[state=open]:text-ink">
@@ -59,6 +59,25 @@ function MegaMenu({ label, items }) {
             </div>
           )
         })}
+        {featured.length > 0 && (
+          <div className="sm:col-span-2 mt-1 border-t border-line pt-3">
+            <p className="px-3 pb-1 text-[10px] font-semibold uppercase tracking-widest text-ink-muted">Try it live</p>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-1">
+              {featured.map((item) => {
+                const Icon = item.icon
+                return (
+                  <Link key={item.name} href={item.href} className="flex flex-col gap-1.5 rounded-xl p-3 hover:bg-surface-bg-alt transition-colors">
+                    <span className="flex items-center gap-2 text-sm font-semibold text-ink">
+                      <Icon size={15} className="text-brand-primary shrink-0" />
+                      {item.name}
+                    </span>
+                    <span className="text-xs text-ink-muted leading-snug">{item.desc}</span>
+                  </Link>
+                )
+              })}
+            </div>
+          </div>
+        )}
       </DropdownMenuContent>
     </DropdownMenu>
   )
@@ -82,7 +101,7 @@ export default function NavBar() {
 
           {/* desktop */}
           <div className="hidden md:flex items-center gap-5 lg:gap-7">
-            <MegaMenu label="Product" items={PRODUCT_CATEGORIES} />
+            <MegaMenu label="Product" items={PRODUCT_CATEGORIES} featured={FEATURED_PRODUCTS} />
             <MegaMenu label="Solutions" items={SOLUTIONS} />
             <Link href="/pricing" className="text-sm font-medium text-ink-secondary hover:text-ink transition-colors">Pricing</Link>
             <MegaMenu label="Resources" items={RESOURCES} />

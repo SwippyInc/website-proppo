@@ -35,7 +35,7 @@ export const IMAGES = {
 }
 
 // v2 nav/IA data (proppo-site-spec.md Section 2) — shared by NavBar mega-menu and the /product overview page
-import { CalendarDays, Layers, TrendingUp, ConciergeBell, ChefHat, Briefcase, Building2, Home, TreePalm, Newspaper, Award, LifeBuoy } from 'lucide-react'
+import { CalendarDays, Layers, TrendingUp, ConciergeBell, ChefHat, Briefcase, Building2, Home, TreePalm, Newspaper, Award, LifeBuoy, LayoutGrid, MessageCircle, BookOpen } from 'lucide-react'
 
 export const PRODUCT_CATEGORIES = [
     { name: 'Property Management', desc: 'Reservations, front office, availability', href: '/product/property-management', icon: CalendarDays },
@@ -46,6 +46,13 @@ export const PRODUCT_CATEGORIES = [
     { name: 'Business & Admin', desc: 'Finance, reports, roles, multi-property', href: '/product/business-admin', icon: Briefcase },
 ]
 
+// Interactive deep-dive pages (design handoff in ../website) — featured in the Product menu and footer
+export const FEATURED_PRODUCTS = [
+    { name: 'Virtual Inventory', desc: 'Sell a villa whole and room by room. Try the simulator', href: '/product/virtual-inventory', icon: LayoutGrid },
+    { name: 'WhatsApp Automation', desc: 'Every guest message, sent for you. Try the live demo', href: '/product/whatsapp-automation', icon: MessageCircle },
+    { name: 'Digital Guidebook', desc: 'Answer guest questions before they ask', href: '/product/guidebook', icon: BookOpen },
+]
+
 export const SOLUTIONS = [
     { name: 'Hotels & Resorts', href: '/solutions/hotels-resorts', desc: 'Full-service operations, run from one system', asset: '/assets/home/solutions-hotels.jpg', icon: Building2 },
     { name: 'Vacation Rentals & Villas', href: '/solutions/vacation-rentals-villas', desc: 'Sell it whole. Sell it by the room. Never sell it twice.', asset: '/assets/home/solutions-villas.jpg', icon: TreePalm },
@@ -53,7 +60,7 @@ export const SOLUTIONS = [
 ]
 
 export const RESOURCES = [
-    { name: 'Blog', desc: 'Guides and notes on running a property', icon: Newspaper },
+    { name: 'Blog', desc: 'Guides and notes on running a property', href: '/resources/blog', icon: Newspaper },
     { name: 'Case Studies', desc: 'Real properties, real outcomes', href: '/resources/case-studies', icon: Award },
     { name: 'Help Center', desc: 'Getting started guides and FAQs', icon: LifeBuoy },
 ]

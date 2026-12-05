@@ -25,7 +25,7 @@ export default function Resources() {
         sub="Guides, stories, and help, whether you're evaluating Proppo or already running on it."
       />
 
-      <section className="py-12 md:py-24 bg-surface-bg">
+      <section className="pb-12 md:pb-24 bg-surface-bg">
         <div className="w_80_90">
           <motion.div
             className="grid grid-cols-1 md:grid-cols-3 gap-6"

@@ -157,6 +157,7 @@ function SyncScene({ aspect = 'aspect-video' }) {
               <motion.line
                 x1={C.x} y1={C.y} x2={nx} y2={ny} stroke={BRAND} strokeWidth={1.5}
                 strokeDasharray="3 9" opacity={0.5}
+                initial={{ strokeDashoffset: 0 }}
                 animate={reduce ? {} : { strokeDashoffset: [0, -48] }}
                 transition={{ duration: 2.2, repeat, ease: 'linear' }}
               />
@@ -209,6 +210,7 @@ function SyncScene({ aspect = 'aspect-video' }) {
           return (
             <motion.circle
               key={`p${i}`} r={4.5} fill={BRAND}
+              initial={{ cx: C.x, cy: C.y, opacity: 0 }}
               animate={{
                 cx: [C.x, C.x, nx, nx],
                 cy: [C.y, C.y, ny, ny],
@@ -455,6 +457,7 @@ function QrMenuScene({ aspect = 'aspect-video' }) {
         {/* the dish flying menu → tray */}
         <motion.circle
           r={8} fill={RED}
+          initial={{ cx: addBtn.x, cy: 182, opacity: 0 }}
           animate={{
             cx: [addBtn.x, addBtn.x, 420, 420],
             cy: [182, 182, 130, 130],
@@ -505,15 +508,10 @@ function QrMenuScene({ aspect = 'aspect-video' }) {
 // ════════════════════════ KITCHEN KOT BOARD ═════════════════════════════════
 // operations: a ticket arrives, then travels New → Preparing → Ready.
 
-function KitchenBoardScene({ aspect = 'aspect-video' }) {
-  const reduce = useReducedMotion()
-  const repeat = reduce ? 0 : Infinity
-  const tr = (times) => ({ duration: 6.5, repeat, repeatDelay: 1.2, times, ease: 'easeInOut' })
-
-  const colX = [24, 232, 440] // 3 columns, width 192
-  const TICKET_W = 176
-
-  const Ticket = ({ id, where, items, time, x, y, accent }) => (
+// KOT ticket card (module scope so it isn't re-created on every render)
+const TICKET_W = 176
+function Ticket({ id, where, items, time, x, y, accent }) {
+  return (
     <g transform={`translate(${x} ${y})`}>
       <rect width={TICKET_W} height={64} rx={9} fill="#fff" stroke={LINE} />
       <rect width={3.5} height={64} rx={1.75} fill={accent} />
@@ -523,6 +521,15 @@ function KitchenBoardScene({ aspect = 'aspect-video' }) {
       <text x={TICKET_W - 10} y={18} fontSize={9} fill={INK_MUTED} textAnchor="end">{time}</text>
     </g>
   )
+}
+
+function KitchenBoardScene({ aspect = 'aspect-video' }) {
+  const reduce = useReducedMotion()
+  const repeat = reduce ? 0 : Infinity
+  const tr = (times) => ({ duration: 6.5, repeat, repeatDelay: 1.2, times, ease: 'easeInOut' })
+
+  const colX = [24, 232, 440] // 3 columns, width 192
+
 
   return (
     <div className={`${frame} ${aspect}`} role="img" aria-label="Kitchen dashboard. A KOT ticket moves from new to preparing to ready">
@@ -606,21 +613,25 @@ function KitchenBoardScene({ aspect = 'aspect-video' }) {
 // solutions/hotels-resorts extraAsset: one screen holding front office,
 // housekeeping, restaurant, and finance — with live numbers.
 
-function MultiDeptScene({ aspect = 'aspect-[4/3]' }) {
-  const reduce = useReducedMotion()
-  const repeat = reduce ? 0 : Infinity
-  const tr = (times) => ({ duration: 7, repeat, repeatDelay: 1.2, times, ease: 'easeInOut' })
-
-  const Card = ({ x, y, title, children }) => (
+// Dashboard card + big number (module scope so they aren't re-created on every render)
+function Card({ x, y, title, children }) {
+  return (
     <g transform={`translate(${x} ${y})`}>
       <rect width={288} height={150} rx={12} fill="#fff" stroke={LINE} />
       {children}
       <text x={18} y={30} fontSize={9.5} fontWeight={600} fill={INK_MUTED} letterSpacing={1.2}>{title}</text>
     </g>
   )
-  const Num = ({ x, y, children, color = INK }) => (
-    <text x={x} y={y} fontSize={26} fontWeight={600} fill={color}>{children}</text>
-  )
+}
+function Num({ x, y, children, color = INK }) {
+  return <text x={x} y={y} fontSize={26} fontWeight={600} fill={color}>{children}</text>
+}
+
+function MultiDeptScene({ aspect = 'aspect-[4/3]' }) {
+  const reduce = useReducedMotion()
+  const repeat = reduce ? 0 : Infinity
+  const tr = (times) => ({ duration: 7, repeat, repeatDelay: 1.2, times, ease: 'easeInOut' })
+
 
   return (
     <div className={`${frame} ${aspect}`} role="img" aria-label="Multi-department dashboard, front office, housekeeping, restaurant and finance in one view">

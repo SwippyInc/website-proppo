@@ -8,21 +8,8 @@ import { useBookCallForm } from '@/hooks/useForm'
 // restyled to the site's design system). Price figures tween between states,
 // breakdown rows animate, enterprise view swaps in for 50+ rooms / chains.
 
-const BASE_RATE = 75
-const FLOOR_BASE = 1500
-const FLOOR_WITH_CHANNEL = 2000
-const WEBSITE_FLAT = 799
-const ENTERPRISE_ROOM_THRESHOLD = 50
-
-const MODULES = [
-  { id: 'channel', title: 'Channel Manager', desc: 'Booking.com, Agoda, Airbnb, Expedia, MakeMyTrip, Trip.com sync', rate: 75, flat: false, defaultOn: true },
-  { id: 'pos', title: 'Restaurant POS', desc: 'F&B and restaurant revenue reporting', rate: 40, flat: false, defaultOn: false },
-  { id: 'whatsapp', title: 'WhatsApp Guest Messaging', desc: 'Automated confirmations, reminders, check-in alerts', rate: 10, flat: false, defaultOn: false },
-  { id: 'booking', title: 'Booking Engine', desc: 'Direct booking widget for your website', rate: 50, flat: false, defaultOn: false },
-  { id: 'website', title: 'Website', desc: 'Marketing site build and hosting, flat fee, not room-based', rate: WEBSITE_FLAT, flat: true, defaultOn: false },
-]
-
-const fmt = (v) => Math.round(v).toLocaleString('en-IN')
+// Rates live in lib/pricing.js (shared with the /pricing rate card, JSON-LD and llms.txt).
+import { BASE_RATE, FLOOR_BASE, FLOOR_WITH_CHANNEL, WEBSITE_FLAT, ENTERPRISE_ROOM_THRESHOLD, MODULES, formatINR as fmt } from '@/lib/pricing'
 
 // number that springs to its new value instead of jumping
 function Tween({ value, format = fmt }) {
@@ -30,11 +17,12 @@ function Tween({ value, format = fmt }) {
   const mv = useMotionValue(value)
   const [display, setDisplay] = useState(value)
   useEffect(() => {
-    if (reduce) { setDisplay(value); return }
+    if (reduce) return
     const controls = animate(mv, value, { duration: 0.45, ease: 'easeOut', onUpdate: (v) => setDisplay(v) })
     return () => controls.stop()
-  }, [value, reduce])
-  return <>{format(display)}</>
+  }, [mv, value, reduce])
+  // reduced motion: show the target value directly, no tween
+  return <>{format(reduce ? value : display)}</>
 }
 
 function CheckBox({ on }) {

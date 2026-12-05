@@ -1,7 +1,8 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { Check, Star } from 'lucide-react'
+import Link from 'next/link'
+import { ArrowRight, Check, Star } from 'lucide-react'
 import SceneMedia from './SceneMedia'
 
 const fadeInUp = {
@@ -13,7 +14,8 @@ const fadeInUp = {
 // features: array of strings or { lead, rest } (lead is bolded)
 // assets: array of { label, path } — rendered via SceneMedia (animated scene when the path has one, MediaPlaceholder otherwise)
 // children: optional custom visual (diagram, mock) that replaces the assets column
-export default function FeatureSection({ id, eyebrow, differentiator = false, headline, subheadline, body, features = [], assets = [], flip = false, alt = false, children }) {
+// cta: optional { href, label } link under the features, e.g. to a deep-dive page
+export default function FeatureSection({ id, eyebrow, differentiator = false, headline, subheadline, body, features = [], assets = [], flip = false, alt = false, cta, children }) {
   const hasMedia = Boolean(children) || assets.length > 0
   return (
     <section id={id} className={`py-12 md:py-24 ${alt ? 'bg-surface-bg-alt' : 'bg-surface-bg'}`}>
@@ -49,6 +51,12 @@ export default function FeatureSection({ id, eyebrow, differentiator = false, he
                 )
               })}
             </ul>
+          )}
+          {cta && (
+            <Link href={cta.href} className="btn btn_v2_sec mt-8 inline-flex items-center gap-2 px-5 py-2.5 text-sm">
+              {cta.label}
+              <ArrowRight size={14} />
+            </Link>
           )}
         </motion.div>
         {hasMedia && (

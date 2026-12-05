@@ -1,9 +1,9 @@
 'use client'
 import { ArrowLeft, X } from "lucide-react"
-import { useEffect, useState } from "react"
+import { useState } from "react"
 import { motion } from "framer-motion"
 import { isValidEmail, isValidIndianMobile, timeToDateTime } from "../app/functions"
-import Button, { PopInput, PopNumberInput, NextButton, RoundButton, RoundButton1 } from "./Button"
+import Button, { RoundButton1 } from "./Button"
 import Input, { PhoneNumberInput } from "./Input"
 import Data from "@/app/_backend_service/Service"
 import moment from "moment"
@@ -52,7 +52,6 @@ export default function ResponsiveDialog({ hideFun, children }) {
 export function GetStartedForm({ hideFun }) {
   const [submitting, setSubmitting] = useState(false)
   const [submitted, setSubmitted] = useState(false)
-  const [disabled,setDisabled] = useState(true)
   const [message,setMessage] = useState('Fill your details to get started 🎉')
   const [isError,setIsError] = useState(false)
   const [success,setSuccess] = useState(false)
@@ -64,14 +63,8 @@ export function GetStartedForm({ hideFun }) {
     anything_else: ''
   })
 
-  useEffect(()=>{
-    let {name,email,phone} = state
-    if(!name || !email || !phone){
-      setDisabled(true)
-    }else{
-      setDisabled(false)
-    }
-  },[state])
+  // derived, not effect-synced: submit stays disabled until the required fields are filled
+  const disabled = !state.name || !state.email || !state.phone
 
   function generateHTML() {
     let { name, email, phone, anything_else } = state
@@ -144,7 +137,6 @@ export function GetStartedForm({ hideFun }) {
 export function GetCBForm({ hideFun }) {
   const [submitting, setSubmitting] = useState(false)
   const [submitted, setSubmitted] = useState(false)
-  const [disabled,setDisabled] = useState(true)
   const [isError, setIsError] = useState(false)
   const [success,setSuccess] = useState(false)
   const [message,setMessage] = useState('Fill your details to book a call 🎉')
@@ -154,14 +146,8 @@ export function GetCBForm({ hideFun }) {
     anything_else: '',time:''
   })
 
-  useEffect(()=>{
-    let {name, phone} = state
-    if(!name || !phone){
-      setDisabled(true)
-    }else{
-      setDisabled(false)
-    }
-  },[state])
+  // derived, not effect-synced: submit stays disabled until the required fields are filled
+  const disabled = !state.name || !state.phone
   
   async function handleSubmit(e){
     e.preventDefault()
@@ -225,7 +211,6 @@ export function GetCBForm({ hideFun }) {
 export function GetDemoForm({ hideFun }) {
   const [submitting, setSubmitting] = useState(false)
   const [submitted, setSubmitted] = useState(false)
-  const [disabled,setDisabled] = useState(true)
   const [isError, setIsError] = useState(false)
   const [success,setSuccess] = useState(false)
   const [message,setMessage] = useState('Fill your details to book a demo 🎉')
@@ -235,14 +220,8 @@ export function GetDemoForm({ hideFun }) {
     anything_else: '',email:''
   })
 
-  useEffect(()=>{
-    let {name, phone} = state
-    if(!name || !phone){
-      setDisabled(true)
-    }else{
-      setDisabled(false)
-    }
-  },[state])
+  // derived, not effect-synced: submit stays disabled until the required fields are filled
+  const disabled = !state.name || !state.phone
   
   async function handleSubmit(e){
     e.preventDefault()

@@ -275,3 +275,33 @@ body.noscroll{height:100vh;overflow: hidden;}
   .w_80_90{@apply w-[90%] lg:w-[85%] mx-auto}
   .cover_img{@apply h-full w-full object-cover}
 }
+
+/* Height of the fixed NavBar: sticky in-page panels sit just below it */
+:root{--site-header-h:64px}
+
+/* Product deep-dive pages (VirtualInventory, WhatsAppAutomation, Guidebook) */
+@keyframes wa-pop { from { opacity: 0; transform: translateY(8px) scale(.98) } to { opacity: 1; transform: none } }
+.wa-pop { animation: wa-pop .35s ease-out both }
+@keyframes gb-slide { from { opacity: 0; transform: translateX(14px) } to { opacity: 1; transform: none } }
+.gb-slide { animation: gb-slide .4s ease-out both }
+@keyframes gb-travel { from { left: 0 } to { left: 100% } }
+.gb-travel { animation: gb-travel 6s ease-in-out infinite alternate }
+@keyframes vi-fade { from { opacity: 0; transform: translateY(6px) } to { opacity: 1; transform: none } }
+.vi-fade { animation: vi-fade .45s ease-out both }
+@keyframes vi-rise { from { opacity: 0; transform: translateY(16px) } to { opacity: 1; transform: none } }
+.vi-rise { animation: vi-rise .6s ease-out both }
+@keyframes vi-ping { from { opacity: .45; transform: scale(1) } to { opacity: 0; transform: scale(1.15) } }
+.vi-ping { animation: vi-ping .9s ease-out 1 both }
+@keyframes vi-shake { 0%,100% { transform: none } 25% { transform: translateX(-3px) } 75% { transform: translateX(3px) } }
+.vi-shake { animation: vi-shake .35s ease-in-out 2 }
+@keyframes vi-dash { to { stroke-dashoffset: -22 } }
+.vi-dash { animation: vi-dash 1s linear infinite }
+
+/* Above-the-fold entrance: pure CSS, so hero copy paints before JavaScript hydrates (better LCP) */
+@keyframes hero-in { from { opacity: 0; transform: translateY(24px) } to { opacity: 1; transform: none } }
+.hero-in { animation: hero-in .6s ease-out both }
+.hero-in-delay { animation: hero-in .6s ease-out .12s both }
+
+@media (prefers-reduced-motion: reduce) {
+  .wa-pop, .gb-slide, .gb-travel, .vi-fade, .vi-rise, .vi-ping, .vi-shake, .vi-dash, .hero-in, .hero-in-delay { animation: none }
+}

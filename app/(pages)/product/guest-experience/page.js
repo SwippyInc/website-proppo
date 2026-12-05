@@ -34,6 +34,7 @@ const SECTIONS = [
       'Check-out instructions',
       'Delivered via automated WhatsApp or manual staff share',
     ],
+    cta: { href: '/product/guidebook', label: 'Explore the guidebook, section by section' },
     visual: 'phone',
     flip: true,
     alt: true,
@@ -49,6 +50,7 @@ const SECTIONS = [
       'Booking confirmations',
       'Check-in reminders',
     ],
+    cta: { href: '/product/whatsapp-automation', label: 'Try the WhatsApp demo on your phone' },
     visual: 'chat',
   },
 ]
